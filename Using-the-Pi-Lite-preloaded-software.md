@@ -58,25 +58,29 @@ Set scrolling delay in mS 1 is scrolling very fast, 1000 is scrolling very slow.
 ***
 Frame buffer (one digit per pixel - 126 digits in total)
 represent each LED state (on or off)
-
+***
 `B(column),(value)`
 examples
 `$$$B1,89[RETURN]` - column 1 set to 89%
 `$$$B14,20[RETURN]`  - column 14 set to 20%
+***
 Bargraph
 (column) 1 to 14
 (value) 0 to 100%
 NB these commands do not over write the screen, this is by design to allow mixed modes, if you want a clear screen,issue an `ALL,OFF` first
-
+***
 `V(row),(value)`
 examples
 `$$$V1,89[RETURN] - bar 1 set to 89% (value) 1 to 100%`
 `$$$V2,20[RETURN] - bar 2 set to 20%`
-
+***
 VU meter (horizontal 2 rows) set row r (1-2) to val in (row) 1 or 2
 NB these commands do not over write the screen, this is by design to allow mixed modes, if you want a clear screen, issue an `ALL,OFF` first
-
-`P(column),(row),(action) Pixel set a pixel state`
-`examples (column) 1 to 14`
-`$$$P4,4,ON[RETURN] (row) 1 to 9`
 ***
+`P(column),(row),(action) `
+`examples 
+`$$$P4,4,ON[RETURN]`
+***
+Pixel set a pixel state
+(column) 1 to 14
+(row) 1 to 9
