@@ -44,9 +44,15 @@ All commands must be terminated by a carriage return
 If <command><CR> is not received within a few seconds of $$$, the command terminated and ignored.
 After receiving and carrying out a command, the Pi-Lite leaves command mode, and returns to scroll mode.
 If invalid data is received whilst expecting a command character then the command is ignored and command mode terminated.
-`SPEED(value) SPEED`
-`$$$SPEED200[RETURN] Set scrolling delay in mS 1 is scrolling very fast, 1000 is`
-`scrolling very slow. Default speed is 80.`
+
+`SPEED(value)`
+`$$$SPEED200[RETURN]'
+
+***
+
+SPEED
+Set scrolling delay in mS 1 is scrolling very fast, 1000 is scrolling very slow. Default speed is 80.
+
 `F(value) Frame buffer (one digit per pixel - 126 digits in total)`
 `example (pacman) $$$F000000000000000000000111000011111110011111110111111111111101111111101111011000110011000110000000000000000000000000000000000000 (value) is a 126 character string in ones and zeros to`
 `represent each LED state (on or off)`
@@ -66,3 +72,4 @@ If invalid data is received whilst expecting a command character then the comman
 `P(column),(row),(action) Pixel set a pixel state`
 `examples (column) 1 to 14`
 `$$$P4,4,ON[RETURN] (row) 1 to 9`
+***
