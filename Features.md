@@ -1,5 +1,3 @@
-# Features
-
 *	On board ATMega328p 
 *	High quality gold plated PCB
 *	126 Red or White LEDS
