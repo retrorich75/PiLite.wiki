@@ -25,9 +25,9 @@ When you exit raspi-config do not reboot but instead issue the following command
 
 at the very end of the config.txt change *enable_uart=0* to *enable_uart=1*
 
+Then issue the following command to stop the rapsberrypi so you can connect the Pi-Lite and power on
 
-
-
+`sudo halt`
 
 
 
