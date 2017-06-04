@@ -29,13 +29,13 @@ The following sequence is then run through:
 4. Display Pi-Lite Logo with firmware version number (denoted by single LEDs top right)
 This sequence can be interrupted by sending a $$$.
 
-Display lay out
+**Display lay out**
 
 Pixel (1,1) is upper left and (14,9) is lower right. 
 GPIO connector is at the top left hand side.
 See main Wiki page for diagram.
 
-Command mode
+**Command mode**
 
 Entering command mode:
 When $$$ is received the Pi-Lite responds with “OK” and enters command mode.
@@ -44,22 +44,22 @@ All commands must be terminated by a carriage return
 If <command><CR> is not received within a few seconds of $$$, the command terminated and ignored.
 After receiving and carrying out a command, the Pi-Lite leaves command mode, and returns to scroll mode.
 If invalid data is received whilst expecting a command character then the command is ignored and command mode terminated.
-
+***
 SPEED
-Set scrolling delay in ms 1 is scrolling very fast, 1000 is scrolling very slow. Default speed is 80.
-
+Set scrolling delay in ms 1 is scrolling very fast, 1000 is scrolling very slow. 
+The default speed is 80ms.
 ***
 `SPEED(value)`
-`$$$SPEED200[RETURN]'
-
+`$$$SPEED200[RETURN]`
 ***
 Frame buffer (one digit per pixel - 126 digits in total)
 represent each LED state (on or off)
 ***
 
-`F(value)' 
-`example (pacman) $$$F000000000000000000000111000011111110011111110111111111111101111111101111011000110011000110000000000000000000000000000000000000 (value) is a 126 character string in ones and zeros to`
+`F(value)`
+example (pacman) `$$$F000000000000000000000111000011111110011111110111111111111101111111101111011000110011000110000000000000000000000000000000000000`
 ***
+(value) is a 126 character string in ones and zeros to
 ***
 Bargraph
 (column) 1 to 14
@@ -90,3 +90,25 @@ examples
 `$$$P4,4,OFF[RETURN]`
 `$$$P4,4,TOGGLE[RETURN]`
 ***
+ALL set all the pixels on or off
+(value) ON or OFF
+***
+`ALL,(value) `
+examples
+`$$$ALL,ON`
+`$$$ALL,OFF`
+***
+Scroll val columns left or right
+(value) -1 to -14 will shift to the right
+(value) 1 to 14 will shift to the left
+Once a pixel is off the display, it wont come back when you scroll back
+***
+`SCROLL(value)` 
+examples 
+`$$$SCROLL-4[RETURN]`
+***
+Text display at location x,y a text character
+***
+`T(column),(row),(character)`
+examples
+`$$$T1,1,Z[RETURN]` - display a Z at location 4,4
